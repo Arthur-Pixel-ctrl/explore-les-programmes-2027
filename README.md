@@ -1,8 +1,8 @@
-# Programmes 2027, case par case
+# Explore les programmes 2027
 
 Comparateur des 12 programmes de l'élection présidentielle française de 2027. Une case par proposition : ce que propose chaque parti, ce qu'en disent les études impartiales et ce qu'il faut pour l'appliquer.
 
-**Voir la page** : https://arthur-pixel-ctrl.github.io/programme-2027/
+**Voir la page** : https://arthur-pixel-ctrl.github.io/explore-les-programmes-2027/
 
 - `index.html` : la page
 - `propositions.json` : les 4 717 propositions, avec leurs études et leurs liens officiels
