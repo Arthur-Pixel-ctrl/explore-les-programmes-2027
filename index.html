@@ -148,8 +148,9 @@ header{padding-top:clamp(20px,3vw,40px)}.ti{display:flex;justify-content:space-b
 <div id="resC"></div></div></dialog>
 <style>#res{width:min(560px,calc(100% - 24px))}#res h2 span{font-size:17px}.mh .bt{flex:none}@media(max-width:600px){#res h2 span{display:block;margin:0}}#resC{display:grid;gap:14px}#resC .ld{font-size:17px;line-height:1.45;color:var(--ink)}
 #resC details{border-top:1px solid var(--line);padding-top:12px}#resC summary{display:grid;grid-template-columns:1fr 20px;gap:2px 12px;cursor:pointer;list-style:none;color:var(--ink);font-size:15px}#resC summary::-webkit-details-marker{display:none}
-#resC summary i{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--mut)}#resC summary svg{width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#resC details[open] svg{transform:rotate(180deg)}
+#resC summary i{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--mut)}#resC summary svg{width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#resC details[open]>summary svg{transform:rotate(180deg)}
 .nv{display:flex;flex:1 0 100%;align-items:flex-start;gap:8px;margin-top:2px;padding-bottom:8px;border-bottom:2px solid var(--h)}.nv[hidden]{display:none}#res{margin-top:7vh}.nv p{flex:1;text-align:center;font-size:14px;line-height:1.3;color:var(--mut)}.nv b{display:block;font-size:16px;color:var(--ink)}.mh .nv .bt{display:grid;place-items:center;width:52px;min-height:40px;padding:0}.nv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mh.th{flex-wrap:wrap}.mh.th h2{flex:1}
+#resC .pl{border-top:0;padding-top:0}#resC .pl>summary{display:flex;align-items:center;gap:6px;width:max-content;min-height:40px;padding:0 12px 0 14px;border:1px solid var(--line2);border-radius:8px;font-size:14px;font-weight:500}#resC .pl>summary:hover{background:var(--s2)}#resC .pl>summary svg{margin:0}#resC .pl>summary::before{content:"Plus de détails"}#resC .pl[open]>summary::before{content:"Moins de détails"}#resC .pl>div{display:grid;gap:14px;margin-top:14px}#resC.th .pi{border:0;padding:0}
 #resC.th summary i{color:var(--ink);font-weight:600;font-size:15px}#resC.th summary span{color:var(--ink2)}
 #resC ul{display:grid;gap:2px;margin:8px -8px 0}#resC li button{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:baseline;width:100%;min-height:40px;padding:8px;border:0;border-radius:8px;background:none;text-align:left;font-size:14px;line-height:1.35;color:var(--ink2)}#resC li button:hover{background:var(--s2);color:var(--ink)}#resC li i{align-self:center}#resC .pi{border-top:1px solid var(--line);padding-top:12px;font-size:14px}</style>
 
@@ -295,17 +296,19 @@ const bloc=(l,h,t,ns)=>`<details><summary aria-label="${E(h)} : ${E(t)} Voir les
 const resume=id=>{const q=Q.find(q=>q.id==id),l=P.filter(p=>p.p==id),b=l.filter(p=>p.g).length;
  fen(q,false,`<p class="ld">${E(q.ph)}</p>`+q.r.map(([t,ns],k)=>bloc(l,RT[k],t,ns)).join('')+`<p class="pi">Résumé écrit par une IA à partir des ${nf(l.length)} propositions, dont ${nf(b)} touche${b>1?'nt':''} au budget public. ${origine(q)}`)};
 // Grandes idées d'un parti sur un thème
-let GI=null,vt=null;const charge=()=>GI||=fetch('themes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(x=>{GI=null;throw x});
+let GI=null,vt=null,plus=false;const charge=()=>GI||=fetch('themes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(x=>{GI=null;throw x});
 const idees=async(id,t,sens)=>{const q=Q.find(q=>q.id==id),l=P.filter(p=>p.p==id&&p.t==t),fl=(d,n,x)=>`<button class="bt" type="button" data-s="${d}" aria-label="${n}" ${T[t+d]?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x}"/></svg></button>`;vt=[id,t];
  let g;try{g=(await charge())[id][t]}catch{}
  if(vt[0]!=id||vt[1]!=t)return;
  $('resN').style.setProperty('--h',`var(--c${t+1})`);$('resN').innerHTML=fl(-1,'Thème précédent','M15 6l-6 6 6 6')+`<p><b>${T[t]}</b>${pl(l.length,'proposition')}</p>`+fl(1,'Thème suivant','M9 6l6 6-6 6');
- fen(q,true,g?`<p class="ld">${E(g[0])}</p>`+g[1].map(([h,t,ns])=>bloc(l,h,t,ns)).join('')+`<p class="pi">Écrit par une IA à partir des propositions du parti sur ce thème. ${origine(q)}`:"<p>Les grandes idées n'ont pas pu être chargées. Réessayez dans un instant.</p>");
+ fen(q,true,g?`<p class="ld">${E(g[0])}</p>`+`<details class="pl" ${plus?'open':''}><summary aria-label="Détails des grandes idées"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><div>${g[1].map(([h,t,ns])=>bloc(l,h,t,ns)).join('')}<p class="pi">${origine(q)}</div></details><p class="pi">Écrit par une IA à partir des propositions du parti sur ce thème.</p>`:"<p>Les grandes idées n'ont pas pu être chargées. Réessayez dans un instant.</p>");
  if(sens){const b=$('resN').querySelectorAll('button'),x=b[sens<0?0:1];(x.disabled?b[sens<0?1:0]:x).focus({preventScroll:true})}};
 const passe=d=>{if(vt&&T[vt[1]+d])idees(vt[0],vt[1]+d,d)};
 $('resN').onclick=e=>{const b=e.target.closest('button');if(b)passe(+b.dataset.s)};
 $('res').onkeydown=e=>{if(!$('resN').hidden&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();passe(e.key=='ArrowRight'?1:-1)}};
-$('ps').addEventListener('click',e=>{const b=e.target.closest('.sg button');if(b)idees(b.closest('.pa').dataset.p,+b.dataset.g)});
+$('ps').addEventListener('click',e=>{const b=e.target.closest('.sg button');if(b){plus=false;idees(b.closest('.pa').dataset.p,+b.dataset.g)}});
+// D'un thème à l'autre, le détail reste ouvert ou fermé
+$('resC').addEventListener('toggle',e=>{if(e.target.classList.contains('pl'))plus=e.target.open},true);
 $('ps').addEventListener('click',e=>{const b=e.target.closest('.rs');if(b)resume(b.dataset.r)});
 $('resX').onclick=()=>$('res').close();$('res').onclick=e=>{if(e.target==$('res'))return $('res').close();const b=e.target.closest('li button');if(b){const i=+b.dataset.i;$('res').close();st.fs=st.ff=null;st.q=$('q').value='';if(st.ft!==P[i].t)st.ft=null;st.li=false;all();pick(i)}};
 $('legO').onclick=()=>{$('leg').showModal();$('leg').scrollTop=0};$('legX').onclick=()=>$('leg').close();$('leg').onclick=e=>{if(e.target==$('leg'))$('leg').close()};
