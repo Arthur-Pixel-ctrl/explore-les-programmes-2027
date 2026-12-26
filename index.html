@@ -75,13 +75,13 @@ header{padding-top:clamp(20px,3vw,40px)}.ti{display:flex;justify-content:space-b
 #st{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-height:44px;padding-top:12px;font-size:14px;color:var(--mut)}#st .bt{min-height:36px;padding:0 12px;font-size:14px;color:var(--ink)}
 #ps{display:grid;grid-template-columns:minmax(0,1fr);gap:36px;padding-block:16px 40px;--c:calc(var(--u)*.82);--g:calc(var(--u)*.18)}
 .pa{scroll-margin-top:72px;container-type:inline-size}@container(max-width:600px){.gr{columns:1!important}}.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin-bottom:10px}
-.ph p{font-size:14px;color:var(--mut)}.rs{padding:0;border:0;background:none;font-size:14px;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;white-space:nowrap}.rs:hover{color:var(--ink);text-decoration-color:currentColor}.ph{position:relative}.ph .nb{flex-basis:100%;color:var(--ink2)}.ph .nb b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
-.sg{display:flex;height:2px;margin-bottom:8px}.sg u{flex:0 0 calc(var(--u)*var(--w) - var(--g));margin-right:var(--g);background:var(--h)}
+.ph p{font-size:14px;color:var(--mut)}.rs{padding:0;border:0;background:none;font-size:14px;color:var(--ink2);text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;white-space:nowrap}.rs:hover{color:var(--ink);text-decoration-color:currentColor}#ps.gl .ph{margin-bottom:14px}.ph{position:relative}.ph .nb{flex-basis:100%;color:var(--ink2)}.ph .nb b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.sg{display:flex;height:20px;margin-top:-10px;margin-bottom:0}.sg button{flex:0 0 calc(var(--u)*var(--w) - var(--g));min-width:12px;margin-right:var(--g);padding:10px 0 8px;border:0;background:none}.sg button::before{content:"";display:block;height:2px;background:var(--h);transition:transform .12s}.sg button:hover::before,.sg button:focus-visible::before{transform:scaleY(2.5)}#ps.gl .sg{height:26px;margin-top:-14px}#ps.gl .sg button{padding:14px 0 10px}
 .cells{display:grid;grid-template-rows:repeat(7,var(--c));grid-auto-columns:var(--c);grid-auto-flow:column;gap:var(--g)}
-.df{overflow-x:scroll;overflow-y:hidden;overscroll-behavior-x:contain;margin:-5px;padding:5px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}.df .cells{box-sizing:content-box;width:calc(var(--u)*var(--k) - var(--g));height:calc(var(--u)*7 - var(--g));margin:-5px;padding:5px;content-visibility:auto}
-.dw{position:relative}.dw::before,.dw::after{content:"";position:absolute;z-index:2;inset:-5px auto -5px -5px;width:72px;background:linear-gradient(90deg,var(--bg),transparent);pointer-events:none;opacity:0}.dw::after{inset:-5px -5px -5px auto;background:linear-gradient(270deg,var(--bg),transparent)}.dw.g::before,.dw.d::after{opacity:1}#ps.gl .dw::before,#ps.gl .dw::after{display:none}
+.df{overflow-x:scroll;overflow-y:hidden;overscroll-behavior-x:contain;margin:-10px -5px -5px;padding:10px 5px 5px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}.df .cells{box-sizing:content-box;width:calc(var(--u)*var(--k) - var(--g));height:calc(var(--u)*7 - var(--g));margin:-5px;padding:5px;content-visibility:auto}
+.dw{position:relative}.dw::before,.dw::after{content:"";position:absolute;z-index:2;inset:-10px auto -5px -5px;width:72px;background:linear-gradient(90deg,var(--bg),transparent);pointer-events:none;opacity:0}.dw::after{inset:-10px -5px -5px auto;background:linear-gradient(270deg,var(--bg),transparent)}.dw.g::before,.dw.d::after{opacity:1}#ps.gl .dw::before,#ps.gl .dw::after{display:none}
 #ps:not(.gl) .dw.t .df{cursor:grab}#sh{position:fixed;inset:0;z-index:8;cursor:grabbing}
-#ps.gl .df{margin-inline:-16px;padding-inline:16px;scrollbar-width:none}#ps.gl .df::-webkit-scrollbar{display:none}
+#ps.gl .df{margin:-14px -16px -5px;padding:14px 16px 5px;scrollbar-width:none}#ps.gl .df::-webkit-scrollbar{display:none}
 @media(max-width:600px){.ph h2{flex-basis:100%;font-size:20px;min-height:2.4em}.ph h2 span{display:block;margin:0;font-size:17px}.ph p{min-height:3em}.rs{position:absolute;right:0;top:3px}.rs::after{content:"";position:absolute;inset:-12px -10px}}
 .cells button{position:relative;width:var(--c);height:var(--c);padding:0;border:0;border-radius:3px;}
 .cells button:hover{transform:scale(1.18);z-index:1}.cells button:active{transform:scale(.92)}
@@ -135,6 +135,7 @@ header{padding-top:clamp(20px,3vw,40px)}.ti{display:flex;justify-content:space-b
 <dialog class="m" id="leg" aria-labelledby="legT"><div class="w">
 <div class="mh"><h2 id="legT">Légende</h2><button class="bt" id="legX" type="button">Fermer</button></div>
 <p>Une case, une proposition. Sa couleur donne le thème.</p>
+<p>La ligne de couleur au-dessus d'une table ouvre les grandes idées du parti sur ce thème.</p>
 <ul id="rules"></ul>
 <p><b>−</b> coûte au budget public, <b>+</b> lui rapporte. Montants annoncés par les partis.</p>
 <p class="bl"><b class="np" style="--b:var(--b0)">Extrême gauche</b><b class="np" style="--b:var(--b1)">Gauche</b><b class="np" style="--b:var(--b2)">Divers</b><b class="np" style="--b:var(--b3)">Centre</b><b class="np" style="--b:var(--b4)">Droite</b><b class="np" style="--b:var(--b5)">Extrême droite</b></p>
@@ -143,11 +144,13 @@ header{padding-top:clamp(20px,3vw,40px)}.ti{display:flex;justify-content:space-b
 <p><b>Mise en œuvre :</b> ce qu'il faut pour appliquer la mesure. C'est un repérage, pas un avis juridique.</p>
 <p>Relevé et niveaux établis avec une IA le 25 décembre 2026, souvent à partir d'une seule étude. Des erreurs sont possibles : l'étude et le lien officiel de chaque case font foi.</p></div></dialog>
 <dialog class="m" id="res" aria-labelledby="resT"><div class="w">
-<div class="mh"><h2 id="resT"></h2><button class="bt" id="resX" type="button">Fermer</button></div>
+<div class="mh"><h2 id="resT"></h2><button class="bt" id="resX" type="button">Fermer</button><div class="nv" id="resN" hidden></div></div>
 <div id="resC"></div></div></dialog>
 <style>#res{width:min(560px,calc(100% - 24px))}#res h2 span{font-size:17px}.mh .bt{flex:none}@media(max-width:600px){#res h2 span{display:block;margin:0}}#resC{display:grid;gap:14px}#resC .ld{font-size:17px;line-height:1.45;color:var(--ink)}
 #resC details{border-top:1px solid var(--line);padding-top:12px}#resC summary{display:grid;grid-template-columns:1fr 20px;gap:2px 12px;cursor:pointer;list-style:none;color:var(--ink);font-size:15px}#resC summary::-webkit-details-marker{display:none}
 #resC summary i{grid-column:1/-1;font-style:normal;font-size:14px;color:var(--mut)}#resC summary svg{width:18px;height:18px;margin-top:2px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}#resC details[open] svg{transform:rotate(180deg)}
+.nv{display:flex;flex:1 0 100%;align-items:flex-start;gap:8px;margin-top:2px;padding-bottom:8px;border-bottom:2px solid var(--h)}.nv[hidden]{display:none}#res{margin-top:7vh}.nv p{flex:1;text-align:center;font-size:14px;line-height:1.3;color:var(--mut)}.nv b{display:block;font-size:16px;color:var(--ink)}.mh .nv .bt{display:grid;place-items:center;width:52px;min-height:40px;padding:0}.nv svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.mh.th{flex-wrap:wrap}.mh.th h2{flex:1}
+#resC.th summary i{color:var(--ink);font-weight:600;font-size:15px}#resC.th summary span{color:var(--ink2)}
 #resC ul{display:grid;gap:2px;margin:8px -8px 0}#resC li button{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:baseline;width:100%;min-height:40px;padding:8px;border:0;border-radius:8px;background:none;text-align:left;font-size:14px;line-height:1.35;color:var(--ink2)}#resC li button:hover{background:var(--s2);color:var(--ink)}#resC li i{align-self:center}#resC .pi{border-top:1px solid var(--line);padding-top:12px;font-size:14px}</style>
 
 <script>
@@ -213,7 +216,7 @@ function taille(){
  $('ps').className=gl?'gl':'';$('ps').style.setProperty('--u',(gl?22:Math.max(18,Math.min(27,w/Math.ceil(P.filter(p=>p.p=='ps').length/7)))).toFixed(2)+'px')}
 function grille(){
  $('ps').innerHTML=act().map(q=>{const l=vu(q),ch=l.filter(p=>p.m).length,b=l.filter(p=>p.g).length,et=l.filter(p=>p.a?.length).length;
-  return`<section class="pa" data-p="${q.id}" aria-labelledby="h-${q.id}"><div class="ph"><h2 id="h-${q.id}"><b class="np" style="--b:var(--b${q.b})">${E(q.n)}</b>${q.k?` <span>${E(q.k)}</span>`:''}</h2><p>${q.c?E(q.c)+'. ':''}<a href="${url(q.u)}">${E(q.g)}</a>, ${E(q.e)}</p><button class="rs" type="button" data-r="${q.id}" aria-haspopup="dialog" aria-label="Résumé du programme : ${E(q.n)}">Résumé</button><p class="nb"><b>${nf(l.length)}</b> proposition${l.length>1?'s':''}${b?`, dont ${nf(b)} touche${b>1?'nt':''} au budget public`:''}. <b>${ch}</b> chiffrée${ch>1?'s':''} par le parti, <b>${et}</b> étudiée${et>1?'s':''}</p></div>${l.length?`<div class="dw"><div class="df">${st.ft===null?`<div class="sg" aria-hidden="true">${T.map((_,t)=>[t,l.filter(p=>p.t==t).length]).filter(z=>z[1]).map(([t,n])=>`<u style="--h:var(--c${t+1});--w:${(n/7).toFixed(3)}"></u>`).join('')}</div>`:''}<div class="cells" style="--k:${Math.ceil(l.length/7)}">${l.map((p,k)=>`<button data-i="${p.i}" style="--h:var(--c${p.t+1})" class="j${p.s} ${ok(p)?'':'off'}" tabindex="${k?-1:0}" ${p.i===st.sel?'aria-current="true"':''} aria-label="${E(p.n)}, ${T[p.t]}, ${S[p.s].n}"></button>`).join('')}</div></div></div>`:`<p class="vide">Rien de publié sur ce thème à ce jour.</p>`}</section>`}).join('')||'<p class="vide">Aucun parti affiché. Rouvrez « Partis » pour en choisir.</p>'}
+  return`<section class="pa" data-p="${q.id}" aria-labelledby="h-${q.id}"><div class="ph"><h2 id="h-${q.id}"><b class="np" style="--b:var(--b${q.b})">${E(q.n)}</b>${q.k?` <span>${E(q.k)}</span>`:''}</h2><p>${q.c?E(q.c)+'. ':''}<a href="${url(q.u)}">${E(q.g)}</a>, ${E(q.e)}</p><button class="rs" type="button" data-r="${q.id}" aria-haspopup="dialog" aria-label="Résumé du programme : ${E(q.n)}">Résumé</button><p class="nb"><b>${nf(l.length)}</b> proposition${l.length>1?'s':''}${b?`, dont ${nf(b)} touche${b>1?'nt':''} au budget public`:''}. <b>${ch}</b> chiffrée${ch>1?'s':''} par le parti, <b>${et}</b> étudiée${et>1?'s':''}</p></div>${l.length?`<div class="dw"><div class="df"><div class="sg">${T.map((_,t)=>[t,l.filter(p=>p.t==t).length]).filter(z=>z[1]).map(([t,n],k)=>`<button type="button" data-g="${t}" style="--h:var(--c${t+1});--w:${(n/7).toFixed(3)}" tabindex="${k?-1:0}" aria-haspopup="dialog" aria-label="${T[t]} : les grandes idées, ${E(q.n)}"></button>`).join('')}</div><div class="cells" style="--k:${Math.ceil(l.length/7)}">${l.map((p,k)=>`<button data-i="${p.i}" style="--h:var(--c${p.t+1})" class="j${p.s} ${ok(p)?'':'off'}" tabindex="${k?-1:0}" ${p.i===st.sel?'aria-current="true"':''} aria-label="${E(p.n)}, ${T[p.t]}, ${S[p.s].n}"></button>`).join('')}</div></div></div>`:`<p class="vide">Rien de publié sur ce thème à ce jour.</p>`}</section>`}).join('')||'<p class="vide">Aucun parti affiché. Rouvrez « Partis » pour en choisir.</p>'}
 function haut(){
  const A=act(),V=tous(),n=V.filter(ok).length,f=fil();
  $('rl').className=st.ft===null?'':'un';
@@ -278,18 +281,31 @@ $('ps').addEventListener('pointerdown',e=>{const f=e.target.closest('.df');bouge
 addEventListener('pointermove',e=>{if(!tir)return;tir.c=e.clientX;if(!bouge){if(Math.abs(tir.c-tir.x)<5)return;bouge=true;$('sh').hidden=false;cache()}im||=requestAnimationFrame(suit)});
 addEventListener('pointerup',lache);addEventListener('pointercancel',lache);
 addEventListener('click',e=>{if(bouge){e.stopPropagation();e.preventDefault();bouge=false}},true);
-let tc=null,tw=0,th=0;$('ps').onpointermove=e=>{if(bouge)return;const b=e.target.closest('.cells button'),t=$('tip');if(!b||e.pointerType!='mouse'){cache();return}
- if(b!==tc||t.hidden){const p=P[b.dataset.i];tc=b;t.innerHTML=`${E(p.n)}<span>${T[p.t]}</span><span>${S[p.s].n}</span>`;t.hidden=false;tw=t.offsetWidth;th=t.offsetHeight}
+let tc=null,tw=0,th=0;$('ps').onpointermove=e=>{if(bouge)return;const b=e.target.closest('.cells button,.sg button'),t=$('tip');if(!b||e.pointerType!='mouse'){cache();return}
+ if(b!==tc||t.hidden){const p=P[b.dataset.i];tc=b;t.innerHTML=p?`${E(p.n)}<span>${T[p.t]}</span><span>${S[p.s].n}</span>`:`${T[b.dataset.g]}<span>Voir les grandes idées</span>`;t.hidden=false;tw=t.offsetWidth;th=t.offsetHeight}
  t.style.transform=`translate(${Math.round(Math.min(e.clientX+14,innerWidth-tw-8))}px,${Math.round(e.clientY+18+th>innerHeight?e.clientY-th-10:e.clientY+18)}px)`};
 $('ps').onpointerleave=()=>$('tip').hidden=true;
 addEventListener('keydown',e=>{if(st.sel===null||$('leg').open||$('res').open)return;if(e.key=='Escape')ferme(true);else if(/^Arrow(Left|Right)$/.test(e.key)&&!e.target.closest('.cells,input')){e.preventDefault();pas(e.key=='ArrowRight'?1:-1)}});
 $('rules').innerHTML=O.map(s=>`<li>${sk(s)}${S[s].n}</li>`).join('');
 // Résumé d'un programme : quatre points, chacun relié à ses propositions
 const RT=['Mesures principales','Économie et budget','Travail, santé et école','Énergie, climat et logement','Institutions, sécurité et monde'];
+const bloc=(l,h,t,ns)=>`<details><summary aria-label="${E(h)} : ${E(t)} Voir les propositions"><i>${E(h)}</i><span>${E(t)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul>${ns.map(n=>l.find(p=>p.n==n)).filter(Boolean).map(p=>`<li><button type="button" data-i="${p.i}">${sk(p.s,p.t)}<span>${E(p.n)}</span></button></li>`).join('')}</ul></details>`,
+ titre=q=>`<b class="np" style="--b:var(--b${q.b})">${E(q.n)}</b>${q.k?` <span>${E(q.k)}</span>`:''}`,origine=q=>`Source : <a href="${url(q.u)}">${E(q.g)}</a>, ${E(q.e)}.</p>`,
+ fen=(q,th,x)=>{$('resT').innerHTML=titre(q);$('resN').hidden=!th;$('resN').parentNode.classList.toggle('th',th);$('resC').className=th?'th':'';$('resC').innerHTML=x;if(!$('res').open)$('res').showModal();$('res').scrollTop=0};
 const resume=id=>{const q=Q.find(q=>q.id==id),l=P.filter(p=>p.p==id),b=l.filter(p=>p.g).length;
- $('resT').innerHTML=`<b class="np" style="--b:var(--b${q.b})">${E(q.n)}</b>${q.k?` <span>${E(q.k)}</span>`:''}`;
- $('resC').innerHTML=`<p class="ld">${E(q.ph)}</p>`+q.r.map(([t,ns],k)=>`<details><summary aria-label="${RT[k]} : ${E(t)} Voir les propositions"><i>${RT[k]}</i><span>${E(t)}</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul>${ns.map(n=>l.find(p=>p.n==n)).filter(Boolean).map(p=>`<li><button type="button" data-i="${p.i}">${sk(p.s,p.t)}<span>${E(p.n)}</span></button></li>`).join('')}</ul></details>`).join('')+`<p class="pi">Résumé écrit par une IA à partir des ${nf(l.length)} propositions, dont ${nf(b)} touche${b>1?'nt':''} au budget public. Source : <a href="${url(q.u)}">${E(q.g)}</a>, ${E(q.e)}.</p>`;
- $('res').showModal();$('res').scrollTop=0};
+ fen(q,false,`<p class="ld">${E(q.ph)}</p>`+q.r.map(([t,ns],k)=>bloc(l,RT[k],t,ns)).join('')+`<p class="pi">Résumé écrit par une IA à partir des ${nf(l.length)} propositions, dont ${nf(b)} touche${b>1?'nt':''} au budget public. ${origine(q)}`)};
+// Grandes idées d'un parti sur un thème
+let GI=null,vt=null;const charge=()=>GI||=fetch('themes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(x=>{GI=null;throw x});
+const idees=async(id,t,sens)=>{const q=Q.find(q=>q.id==id),l=P.filter(p=>p.p==id&&p.t==t),fl=(d,n,x)=>`<button class="bt" type="button" data-s="${d}" aria-label="${n}" ${T[t+d]?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x}"/></svg></button>`;vt=[id,t];
+ let g;try{g=(await charge())[id][t]}catch{}
+ if(vt[0]!=id||vt[1]!=t)return;
+ $('resN').style.setProperty('--h',`var(--c${t+1})`);$('resN').innerHTML=fl(-1,'Thème précédent','M15 6l-6 6 6 6')+`<p><b>${T[t]}</b>${pl(l.length,'proposition')}</p>`+fl(1,'Thème suivant','M9 6l6 6-6 6');
+ fen(q,true,g?`<p class="ld">${E(g[0])}</p>`+g[1].map(([h,t,ns])=>bloc(l,h,t,ns)).join('')+`<p class="pi">Écrit par une IA à partir des propositions du parti sur ce thème. ${origine(q)}`:"<p>Les grandes idées n'ont pas pu être chargées. Réessayez dans un instant.</p>");
+ if(sens){const b=$('resN').querySelectorAll('button'),x=b[sens<0?0:1];(x.disabled?b[sens<0?1:0]:x).focus({preventScroll:true})}};
+const passe=d=>{if(vt&&T[vt[1]+d])idees(vt[0],vt[1]+d,d)};
+$('resN').onclick=e=>{const b=e.target.closest('button');if(b)passe(+b.dataset.s)};
+$('res').onkeydown=e=>{if(!$('resN').hidden&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();passe(e.key=='ArrowRight'?1:-1)}};
+$('ps').addEventListener('click',e=>{const b=e.target.closest('.sg button');if(b)idees(b.closest('.pa').dataset.p,+b.dataset.g)});
 $('ps').addEventListener('click',e=>{const b=e.target.closest('.rs');if(b)resume(b.dataset.r)});
 $('resX').onclick=()=>$('res').close();$('res').onclick=e=>{if(e.target==$('res'))return $('res').close();const b=e.target.closest('li button');if(b){const i=+b.dataset.i;$('res').close();st.fs=st.ff=null;st.q=$('q').value='';if(st.ft!==P[i].t)st.ft=null;st.li=false;all();pick(i)}};
 $('legO').onclick=()=>{$('leg').showModal();$('leg').scrollTop=0};$('legX').onclick=()=>$('leg').close();$('leg').onclick=e=>{if(e.target==$('leg'))$('leg').close()};
@@ -301,7 +317,7 @@ const h=window.claude?.hot,start=async d=>{
  $('q').value=st.q;haut();
  try{const r=await fetch('propositions.json');if(!r.ok)throw 0;const j=await r.json();
   const rang=O.join('');P=j.map(p=>({m:'',e:'',v:'',x:0,...p})).sort((a,b)=>a.t-b.t||rang.indexOf(a.s)-rang.indexOf(b.s)).map((p,i)=>({...p,i,z:norm(p.n+' '+p.e+' '+p.m)}));
-  $('ch').hidden=true;all();new ResizeObserver(()=>{taille();tables()}).observe($('ps'));addEventListener('resize',()=>{if(!$('dt').hidden)document.body.style.paddingBottom=$('dt').offsetHeight+32+'px'})
+  $('ch').hidden=true;all();charge().catch(()=>{});new ResizeObserver(()=>{taille();tables()}).observe($('ps'));addEventListener('resize',()=>{if(!$('dt').hidden)document.body.style.paddingBottom=$('dt').offsetHeight+32+'px'})
  }catch(x){$('ch').textContent="Les propositions n'ont pas pu être chargées. Rechargez la page."}};
 h?.snapshot?.(()=>st);h?.ready?h.ready(start):start(h?.data);
 }
