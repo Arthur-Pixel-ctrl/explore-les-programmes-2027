@@ -81,7 +81,7 @@ header{padding-top:clamp(20px,3vw,40px)}.ti{display:flex;justify-content:space-b
 #ps.gl .sg span{position:sticky;left:0;display:inline-flex;align-items:center;gap:2px;height:24px;margin-top:2px;font-size:14px;line-height:1;color:var(--ink2);white-space:nowrap}.sg b{font-weight:500}.sg .nt b{display:none}.sg svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.sg .nt svg{margin-left:-3px}
 .cells{display:grid;grid-template-rows:repeat(7,var(--c));grid-auto-columns:var(--c);grid-auto-flow:column;gap:var(--g)}
 .df{overflow-x:scroll;overflow-y:hidden;overscroll-behavior-x:contain;margin:-10px -5px -5px;padding:10px 5px 5px;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}.df .cells{box-sizing:content-box;width:calc(var(--u)*var(--k) - var(--g));height:calc(var(--u)*7 - var(--g));margin:-5px;padding:5px;content-visibility:auto}
-.dw{position:relative}.dw::before,.dw::after{content:"";position:absolute;z-index:2;inset:-10px auto -5px -5px;width:72px;background:linear-gradient(90deg,var(--bg),transparent);pointer-events:none;opacity:0}.dw::after{inset:-10px -5px -5px auto;background:linear-gradient(270deg,var(--bg),transparent)}.dw.g::before,.dw.d::after{opacity:1}#ps.gl .dw::before,#ps.gl .dw::after{display:none}
+.dw{position:relative}.dw::before,.dw::after{content:"";position:absolute;z-index:2;inset:0 auto 0 -5px;width:72px;background:linear-gradient(90deg,var(--bg),transparent);pointer-events:none;opacity:0}.dw::after{inset:0 -5px 0 auto;background:linear-gradient(270deg,var(--bg),transparent)}.dw.g::before,.dw.d::after{opacity:1}#ps.gl .dw::before,#ps.gl .dw::after{display:none}
 #ps:not(.gl) .dw.t .df{cursor:grab}#sh{position:fixed;inset:0;z-index:8;cursor:grabbing}
 #ps.gl .df{margin:-14px -16px -5px;padding:14px 16px 5px;scrollbar-width:none}#ps.gl .df::-webkit-scrollbar{display:none}
 @media(max-width:600px){.ph h2{flex-basis:100%;font-size:20px;min-height:2.4em}.ph h2 span{display:block;margin:0;font-size:17px}.ph p{min-height:3em}.rs{position:absolute;right:0;top:3px}.rs::after{content:"";position:absolute;inset:-12px -10px}}
@@ -89,7 +89,7 @@ header{padding-top:clamp(20px,3vw,40px)}.ti{display:flex;justify-content:space-b
 .cells button:hover{transform:scale(1.18);z-index:1}.cells button:active{transform:scale(.92)}
 .cells .off{opacity:.14}.cells [aria-current=true]{outline:2px solid var(--ink);outline-offset:1.5px;z-index:1}
 .vide{font-size:15px;color:var(--mut)}
-#tip{position:fixed;left:0;top:0;z-index:9;pointer-events:none;max-width:280px;padding:8px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--s2);font-size:14px;line-height:1.35}#tip span{display:block;color:var(--mut)}
+#tip{position:fixed;left:0;top:0;z-index:9;pointer-events:none;max-width:280px;padding:8px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--s2);font-size:14px;line-height:1.35}#tip span{display:block;color:var(--mut)}#tip.id{max-width:350px;padding:12px 14px;line-height:1.45;color:var(--ink)}#tip.id b{display:block;margin-bottom:4px;font-weight:600}#tip.id span{margin-top:6px;font-size:13px}
 @media(max-width:700px){#rail{position:static}#rl{margin-inline:-16px;padding-inline:16px}#rl span{padding-right:16px}.ph{gap:2px 10px}}
 #ch{padding-block:40px;color:var(--mut)}
 </style>
@@ -267,7 +267,7 @@ document.addEventListener('click',e=>{
  const c=e.composedPath();if(c.includes($('dt'))||c.includes($('leg'))||c.includes($('res')))return;
  let b=c.find(x=>x.matches?.('.cells button'));
  if(!b&&e.detail&&c.some(x=>x.matches?.('.cells')))for(const[x,y]of[[4,0],[-4,0],[0,4],[0,-4],[4,4],[-4,-4],[4,-4],[-4,4]]){b=document.elementFromPoint(e.clientX+x,e.clientY+y)?.closest('.cells button');if(b)break}
- $('tip').hidden=true;
+ cache();
  if(b){const i=+b.dataset.i;if(st.sel===i)ferme();else{st.li=false;pick(i)}}else if(st.sel!==null)ferme()});
 $('dt').onclick=e=>{
  const g=e.target.closest('.gr button');if(g){st.li=false;pick(+g.dataset.i);$('dt').querySelector('.li').focus({preventScroll:true});return}
@@ -276,7 +276,7 @@ $('dt').onclick=e=>{
 $('ps').onkeydown=e=>{const c=e.target.closest('.cells button'),r=7,d={ArrowRight:r,ArrowDown:1,ArrowLeft:-r,ArrowUp:-1}[e.key];if(!d||!c)return;e.preventDefault();const l=[...c.parentNode.children],n=l[l.indexOf(c)+d];if(n){c.tabIndex=-1;n.tabIndex=0;n.focus();if(st.sel!==null)pick(+n.dataset.i)}};
 // Bords estompés quand il reste des cases à voir, et glissement à la souris
 const bords=(f,neuf)=>{const c=f.parentNode.classList,x=f.scrollLeft;if(neuf)f.mx=f.scrollWidth-f.clientWidth;c.toggle('t',f.mx>8);c.toggle('g',x>8);c.toggle('d',f.mx-x>8)},tables=()=>{for(const f of $('ps').querySelectorAll('.df'))bords(f,true)};
-const cache=()=>{if(!$('tip').hidden)$('tip').hidden=true};
+const cache=()=>{clearTimeout(te);tc=null;if(!$('tip').hidden)$('tip').hidden=true};let te=0;
 $('ps').addEventListener('scroll',e=>{if(e.target.classList?.contains('df')){bords(e.target);cache()}},{capture:true,passive:true});
 // Pendant le glissement, #sh couvre la page : les cases ne réagissent plus au passage de la souris
 let tir=null,bouge=false,im=0;const suit=()=>{im=0;if(tir)tir.f.scrollLeft=tir.l+tir.x-tir.c},lache=()=>{if(!tir)return;if(im){cancelAnimationFrame(im);suit()}tir=null;$('sh').hidden=true;if(bouge)setTimeout(()=>bouge=false)};
@@ -284,10 +284,15 @@ $('ps').addEventListener('pointerdown',e=>{const f=e.target.closest('.df');bouge
 addEventListener('pointermove',e=>{if(!tir)return;tir.c=e.clientX;if(!bouge){if(Math.abs(tir.c-tir.x)<5)return;bouge=true;$('sh').hidden=false;cache()}im||=requestAnimationFrame(suit)});
 addEventListener('pointerup',lache);addEventListener('pointercancel',lache);
 addEventListener('click',e=>{if(bouge){e.stopPropagation();e.preventDefault();bouge=false}},true);
-let tc=null,tw=0,th=0;$('ps').onpointermove=e=>{if(bouge)return;const b=e.target.closest('.cells button,.sg button'),t=$('tip');if(!b||e.pointerType!='mouse'){cache();return}
- if(b!==tc||t.hidden){const p=P[b.dataset.i];tc=b;t.innerHTML=p?`${E(p.n)}<span>${T[p.t]}</span><span>${S[p.s].n}</span>`:`${T[b.dataset.g]}<span>Voir les grandes idées</span>`;t.hidden=false;tw=t.offsetWidth;th=t.offsetHeight}
- t.style.transform=`translate(${Math.round(Math.min(e.clientX+14,innerWidth-tw-8))}px,${Math.round(e.clientY+18+th>innerHeight?e.clientY-th-10:e.clientY+18)}px)`};
-$('ps').onpointerleave=()=>$('tip').hidden=true;
+let tc=null,tw=0,th=0,tx0=0,ty0=0;
+const montre=(h,id)=>{const t=$('tip');t.className=id?'id':'';t.innerHTML=h;t.hidden=false;tw=t.offsetWidth;th=t.offsetHeight},pose=(x,y)=>$('tip').style.transform=`translate(${Math.round(Math.min(x+14,innerWidth-tw-8))}px,${Math.round(y+18+th>innerHeight?y-th-10:y+18)}px)`;
+$('ps').onpointermove=e=>{if(bouge)return;const b=e.target.closest('.cells button,.sg button');if(!b||e.pointerType!='mouse'){cache();return}
+ const x=e.clientX,y=e.clientY,g=b.dataset.g;
+ // Ligne de couleur : un court délai évite d'ouvrir l'étiquette quand la souris ne fait que passer
+ if(g!==undefined){tx0=x;ty0=y;if(b===tc)return;cache();tc=b;te=setTimeout(()=>{const z=GD?.[b.closest('.pa').dataset.p]?.[g];montre(`<b>${T[g]}</b>${z?E(z[0]):''}<span>Cliquez pour les détails</span>`,true);pose(tx0,ty0)},160);return}
+ if(b!==tc||$('tip').hidden){cache();tc=b;const p=P[b.dataset.i];montre(`${E(p.n)}<span>${T[p.t]}</span><span>${S[p.s].n}</span>`)}
+ pose(x,y)};
+$('ps').onpointerleave=cache;
 addEventListener('keydown',e=>{if(st.sel===null||$('leg').open||$('res').open)return;if(e.key=='Escape')ferme(true);else if(/^Arrow(Left|Right)$/.test(e.key)&&!e.target.closest('.cells,input')){e.preventDefault();pas(e.key=='ArrowRight'?1:-1)}});
 $('rules').innerHTML=O.map(s=>`<li>${sk(s)}${S[s].n}</li>`).join('');
 // Résumé d'un programme : quatre points, chacun relié à ses propositions
@@ -298,7 +303,7 @@ const bloc=(l,h,t,ns)=>`<details><summary aria-label="${E(h)} : ${E(t)} Voir les
 const resume=id=>{const q=Q.find(q=>q.id==id),l=P.filter(p=>p.p==id),b=l.filter(p=>p.g).length;
  fen(q,false,`<p class="ld">${E(q.ph)}</p>`+q.r.map(([t,ns],k)=>bloc(l,RT[k],t,ns)).join('')+`<p class="pi">Résumé écrit par une IA à partir des ${nf(l.length)} propositions, dont ${nf(b)} touche${b>1?'nt':''} au budget public. ${origine(q)}`)};
 // Grandes idées d'un parti sur un thème
-let GI=null,vt=null,plus=false;const charge=()=>GI||=fetch('themes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(x=>{GI=null;throw x});
+let GI=null,GD=null,vt=null,plus=false;const charge=()=>GI||=fetch('themes.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>GD=j).catch(x=>{GI=null;throw x});
 const idees=async(id,t,sens)=>{const q=Q.find(q=>q.id==id),l=P.filter(p=>p.p==id&&p.t==t),fl=(d,n,x)=>`<button class="bt" type="button" data-s="${d}" aria-label="${n}" ${T[t+d]?'':'disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${x}"/></svg></button>`;vt=[id,t];
  let g;try{g=(await charge())[id][t]}catch{}
  if(vt[0]!=id||vt[1]!=t)return;
@@ -308,7 +313,7 @@ const idees=async(id,t,sens)=>{const q=Q.find(q=>q.id==id),l=P.filter(p=>p.p==id
 const passe=d=>{if(vt&&T[vt[1]+d])idees(vt[0],vt[1]+d,d)};
 $('resN').onclick=e=>{const b=e.target.closest('button');if(b)passe(+b.dataset.s)};
 $('res').onkeydown=e=>{if(!$('resN').hidden&&/^Arrow(Left|Right)$/.test(e.key)){e.preventDefault();passe(e.key=='ArrowRight'?1:-1)}};
-$('ps').addEventListener('click',e=>{const b=e.target.closest('.sg button');if(b){plus=false;idees(b.closest('.pa').dataset.p,+b.dataset.g)}});
+$('ps').addEventListener('click',e=>{const b=e.target.closest('.sg button');if(b){plus=!!e.detail&&!$('ps').classList.contains('gl');idees(b.closest('.pa').dataset.p,+b.dataset.g)}});
 // D'un thème à l'autre, le détail reste ouvert ou fermé
 $('resC').addEventListener('toggle',e=>{if(e.target.classList.contains('pl'))plus=e.target.open},true);
 $('ps').addEventListener('click',e=>{const b=e.target.closest('.rs');if(b)resume(b.dataset.r)});
